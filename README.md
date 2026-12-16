@@ -1,7 +1,31 @@
+
+> [!WARNING]
+ **Security notice: malware in this repository (27 Oct – 16 Dec 2026)**
+ 
+ Between **27 October and 16 December 2026**, the `main` branch of this repository contained malware.
+ A collaborator's GitHub account was compromised, and it was used to rewrite an existing commit and add a
+ hidden loader linked to the PolinRider campaign:
+ 
+ - obfuscated JavaScript hidden at the end of `Frontend/vite.config.js`, which runs when Vite starts
+ (`npm run dev`, `vite`, `npm run build`)
+ from 5 December, a Python loader in `Backend/utils/session.py` and `New_Backend/utils/session.py`,
+ imported by `Backend/app.py` and `New_Backend/manage.py`
+ 
+ The loader fetches its next stage through Ethereum transactions (wallet
+`0x87eeaf7a915e82e91c206a8d27621ae8f63eb1da`) and runs it with Node.
+
+**If you cloned or pulled this repository in that period:** don't run it. If you already ran the frontend
+or backend, treat that machine as compromised: rebuild it, then rotate your passwords, tokens, SSH keys and
+any crypto wallets from a clean device. Simply deleting the folder is not enough.
+
+The malicious commits were removed on 16 December 2026, and `main` was restored to the last clean commit
+(`ace2dca`). This project is no longer maintained.
+
 # RideShare — Full-Stack Ride Booking Platform
 
 A collaborative full-stack ride-booking project built to explore REST API design, authentication, role-based application flows, real-time WebSocket communication, mapping, and backend architecture.
 The repository contains two backend generations: an earlier Flask/Firebase implementation and a newer Django REST Framework implementation. The Django backend is the current version and is the primary focus of this repository.
+
 
 ## What this project demonstrates
 
